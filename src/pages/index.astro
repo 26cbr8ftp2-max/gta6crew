@@ -1,0 +1,182 @@
+---
+// src/pages/index.astro
+//
+// 👉 Dans Astro, chaque fichier .astro placé dans src/pages/ devient
+// automatiquement une page du site, avec une URL basée sur son chemin.
+// Ce fichier "index.astro" correspond à la page d'accueil : "/"
+//
+// Ici, on importe notre Layout et nos composants, puis on les assemble
+// comme des LEGO pour construire la page.
+
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import NewsCard from '../components/NewsCard.astro';
+import GuideCard from '../components/GuideCard.astro';
+import Footer from '../components/Footer.astro';
+
+// On prépare nos données d'actualités dans un tableau.
+// Plus tard, tu pourrais remplacer ça par une vraie source de données
+// (fichiers Markdown, API, CMS...), mais pour débuter, un tableau en dur
+// dans le frontmatter est la solution la plus simple à comprendre.
+const news = [
+  {
+    title: "Précommandes, date de sortie, campagne marketing : le point sur les dernières infos",
+    excerpt: "Rockstar accélère la communication à l'approche du 19 novembre : ce qu'il faut retenir.",
+    date: '24 mai 2026',
+    category: 'Leaks' as const,
+    emoji: '🕶️',
+    href: '/news/precommandes-infos/',
+  },
+  {
+    title: "Trailers GTA 6 : l'incroyable niveau de réalisme",
+    excerpt: 'Lumière, eau, foules, météo dynamique : ce qui a marqué les esprits dans les bandes-annonces.',
+    date: '11 novembre 2025',
+    category: 'Médias' as const,
+    emoji: '🏖️',
+    href: '/news/realisme-trailers/',
+  },
+  {
+    title: 'Les véhicules de GTA 6 révélés par les bandes-annonces',
+    excerpt: 'Voitures, motos, bateaux : tous les véhicules confirmés repérés dans les trailers.',
+    date: '11 novembre 2025',
+    category: 'News' as const,
+    emoji: '🏎️',
+    href: '/news/vehicules/',
+  },
+];
+
+// Même principe pour les guides populaires.
+const guides = [
+  { title: 'Personnages', emoji: '🕶️', href: '/guide/personnages/' },
+  { title: 'Véhicules', emoji: '🏎️', href: '/guide/vehicules/' },
+  { title: 'Carte', emoji: '🗺️', href: '/guide/carte/' },
+  { title: 'Armes', emoji: '🔫', href: '/guide/armes/' },
+];
+---
+
+<Layout
+  title="GTA6Crew — Le fansite francophone de GTA VI"
+  description="Toute l'actualité, les guides et la communauté GTA VI : news, leaks, médias et précommande. Sortie le 19 novembre 2026."
+>
+  <!-- On place nos composants les uns après les autres.
+       C'est exactement comme empiler des blocs : Navbar en haut,
+       puis Hero, puis les sections, puis Footer en bas. -->
+  <Navbar />
+  <Hero />
+
+  <!-- ============ SECTION ACTUALITÉS ============ -->
+  <section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+      <div>
+        <span class="text-neon-cyan font-bold uppercase tracking-[0.25em] text-xs sm:text-sm">
+          Restez informés
+        </span>
+        <h2 class="font-display text-4xl sm:text-5xl uppercase mt-2">
+          L'actualité <span class="text-neon-gradient">GTA VI</span>
+        </h2>
+      </div>
+      <a
+        href="/news/"
+        class="shrink-0 inline-flex items-center gap-2 text-bone font-bold uppercase text-sm tracking-wide border-b-2 border-neon-pink pb-1 hover:text-neon-pink-soft transition-colors"
+      >
+        Toutes les news →
+      </a>
+    </div>
+
+    <!-- On boucle sur le tableau "news" et on crée une <NewsCard>
+         pour chaque élément. C'est ça, la puissance des composants ! -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      {news.map((item) => (
+        <NewsCard
+          title={item.title}
+          excerpt={item.excerpt}
+          date={item.date}
+          category={item.category}
+          emoji={item.emoji}
+          href={item.href}
+        />
+      ))}
+    </div>
+  </section>
+
+  <!-- ============ SECTION GUIDES ============ -->
+  <section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-surface/40 border-y border-white/5">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+        <div>
+          <span class="text-neon-orange font-bold uppercase tracking-[0.25em] text-xs sm:text-sm">
+            Préparez-vous
+          </span>
+          <h2 class="font-display text-4xl sm:text-5xl uppercase mt-2">
+            Les <span class="text-neon-gradient">guides</span> populaires
+          </h2>
+        </div>
+        <a
+          href="/guide/"
+          class="shrink-0 inline-flex items-center gap-2 text-bone font-bold uppercase text-sm tracking-wide border-b-2 border-neon-cyan pb-1 hover:text-neon-cyan transition-colors"
+        >
+          Tous les guides →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        {guides.map((guide) => (
+          <GuideCard title={guide.title} emoji={guide.emoji} href={guide.href} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION COMMUNAUTÉ ============ -->
+  <section class="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <div class="absolute inset-0 hero-sky opacity-30"></div>
+    <div class="relative max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-neon-cyan font-bold uppercase tracking-[0.25em] text-xs sm:text-sm">
+          Rejoignez le mouvement
+        </span>
+        <h2 class="font-display text-4xl sm:text-5xl uppercase mt-2 mb-5">
+          Une communauté unie par <span class="text-neon-gradient">la passion</span>
+        </h2>
+        <p class="text-white/70 text-base sm:text-lg leading-relaxed">
+          Rockstar Games a confirmé : GTA VI sortira le <strong class="text-white">19 novembre 2026</strong>
+          sur PS5 et Xbox Series X/S. Rejoignez les fans francophones qui font déjà vivre Vice City.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-6">
+        <a
+          href="https://discord.com"
+          target="_blank"
+          rel="noopener"
+          class="hover-card group rounded-2xl bg-surface border border-white/10 p-8 text-center"
+        >
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-purple-600/15 border border-purple-500/30 flex items-center justify-center text-2xl mb-4">
+            💬
+          </div>
+          <h3 class="font-display text-xl uppercase mb-2">Discord</h3>
+          <p class="text-white/55 text-sm">Échangez en direct avec la communauté francophone.</p>
+        </a>
+
+        <a href="/forum/" class="hover-card group rounded-2xl bg-surface border border-white/10 p-8 text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-neon-cyan/15 border border-neon-cyan/30 flex items-center justify-center text-2xl mb-4">
+            🗂️
+          </div>
+          <h3 class="font-display text-xl uppercase mb-2">Forum</h3>
+          <p class="text-white/55 text-sm">Discussions, théories et débats sur GTA VI.</p>
+        </a>
+
+        <a href="/communaute/" class="hover-card group rounded-2xl bg-surface border border-white/10 p-8 text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-neon-pink/15 border border-neon-pink/30 flex items-center justify-center text-2xl mb-4">
+            👥
+          </div>
+          <h3 class="font-display text-xl uppercase mb-2">Multijoueur</h3>
+          <p class="text-white/55 text-sm">Tout savoir sur le mode en ligne attendu.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

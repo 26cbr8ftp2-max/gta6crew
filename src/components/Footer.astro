@@ -1,0 +1,71 @@
+---
+// src/components/Footer.astro
+//
+// Pied de page du site, avec les liens organisés en colonnes
+// et le disclaimer légal obligatoire pour un fansite.
+
+// On définit l'année courante automatiquement (pas besoin de la
+// changer à la main chaque 1er janvier !)
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="relative bg-surface border-t border-white/10 pt-16 pb-8 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+      <!-- Colonne 1 : logo + description -->
+      <div>
+        <a href="/" class="flex items-center gap-2.5 mb-4">
+          <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-gradient-to-br from-neon-pink to-purple-600">
+            <span class="font-display text-sm text-white">G6</span>
+          </span>
+          <span class="font-display text-lg tracking-wide">GTA6<span class="text-neon-gradient">Crew</span></span>
+        </a>
+        <p class="text-white/50 text-sm leading-relaxed max-w-xs">
+          Le fansite francophone de référence sur GTA VI : actualités, guides et communauté.
+        </p>
+      </div>
+
+      <!-- Colonne 2 : liens Le Jeu -->
+      <div>
+        <h4 class="font-display text-sm uppercase tracking-widest text-white/40 mb-4">Le Jeu</h4>
+        <ul class="space-y-2.5 text-sm text-white/70">
+          <li><a href="/jeu/" class="hover:text-neon-pink-soft transition-colors">Fiche technique</a></li>
+          <li><a href="/news/" class="hover:text-neon-pink-soft transition-colors">Actualités</a></li>
+          <li><a href="/precommander/" class="hover:text-neon-pink-soft transition-colors">Précommander</a></li>
+        </ul>
+      </div>
+
+      <!-- Colonne 3 : liens Guides -->
+      <div>
+        <h4 class="font-display text-sm uppercase tracking-widest text-white/40 mb-4">Guides</h4>
+        <ul class="space-y-2.5 text-sm text-white/70">
+          <li><a href="/guide/carte/" class="hover:text-neon-cyan transition-colors">Carte</a></li>
+          <li><a href="/guide/personnages/" class="hover:text-neon-cyan transition-colors">Personnages</a></li>
+          <li><a href="/guide/vehicules/" class="hover:text-neon-cyan transition-colors">Véhicules</a></li>
+        </ul>
+      </div>
+
+      <!-- Colonne 4 : Communauté -->
+      <div>
+        <h4 class="font-display text-sm uppercase tracking-widest text-white/40 mb-4">Communauté</h4>
+        <ul class="space-y-2.5 text-sm text-white/70">
+          <li><a href="/communaute/" class="hover:text-neon-orange transition-colors">Discord</a></li>
+          <li><a href="/communaute/" class="hover:text-neon-orange transition-colors">Forum</a></li>
+          <li><a href="/contact/" class="hover:text-neon-orange transition-colors">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bas de footer : copyright + disclaimer légal -->
+    <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-white/40 text-xs text-center sm:text-left">
+        © {currentYear} GTA6Crew — Tous droits réservés.
+      </p>
+      <p class="text-white/30 text-xs text-center sm:text-right max-w-xl leading-relaxed">
+        GTA VI et tous les éléments visuels associés sont la propriété de Rockstar Games / Take-Two
+        Interactive. Ce site est un fansite non-officiel, indépendant de Rockstar Games.
+      </p>
+    </div>
+  </div>
+</footer>

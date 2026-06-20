@@ -1,0 +1,131 @@
+/* Cette ligne charge tout Tailwind CSS v4.
+   En v4, un seul "import" suffit (plus besoin des 3 lignes @tailwind de la v3). */
+@import 'tailwindcss';
+
+/* On importe nos polices Google Fonts (DOIT rester juste après le 1er @import,
+   les règles @import doivent toujours être tout en haut du fichier CSS). */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* src/styles/global.css
+   ⚠️ Version Tailwind CSS v4 (celle qu'Astro a installée chez toi).
+   La grosse différence avec la v3 : on ne déclare plus nos couleurs
+   personnalisées dans un fichier tailwind.config.mjs séparé.
+   On les déclare ICI, directement dans le CSS, avec le bloc @theme.
+   Astuce : chaque variable déclarée ici devient automatiquement une classe
+   utilisable, par exemple --color-neon-pink devient "bg-neon-pink",
+   "text-neon-pink", "border-neon-pink", etc. C'est automatique ! */
+@theme {
+  --color-abyss: #0a0a0f;       /* noir très profond, fond du site */
+  --color-surface: #13131b;     /* fond des cartes/blocs */
+  --color-surface2: #1b1b25;    /* fond légèrement plus clair (bandeaux) */
+  --color-neon-pink: #ff2079;       /* rose néon principal */
+  --color-neon-pink-soft: #ff5fa3;
+  --color-neon-cyan: #00e5c7;       /* cyan néon secondaire */
+  --color-neon-orange: #ffb347;     /* orange coucher de soleil */
+  --color-bone: #f5f3ee;        /* blanc cassé pour le texte clair */
+
+  --font-display: 'Anton', sans-serif;  /* grosse police pour les titres */
+  --font-body: 'Inter', sans-serif;     /* police pour le texte courant */
+}
+
+/* ===== Styles de base ===== */
+html {
+  scroll-behavior: smooth; /* Scroll fluide quand on clique sur un lien #ancre */
+}
+
+body {
+  background-color: #0a0a0f;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Classe utilitaire perso : applique la police "display" (gros titres) */
+.font-display {
+  font-family: 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* ===== Effets néon réutilisables ===== */
+
+/* Texte en dégradé rose -> orange -> cyan, façon coucher de soleil Vice City */
+.text-neon-gradient {
+  background: linear-gradient(90deg, #ff2079 0%, #ff8a5c 45%, #ffb347 70%, #00e5c7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Halo lumineux rose autour d'un élément (boutons, logo...) */
+.glow-pink {
+  box-shadow: 0 0 25px rgba(255, 32, 121, 0.45), 0 0 60px rgba(255, 32, 121, 0.15);
+}
+
+/* Halo lumineux cyan */
+.glow-cyan {
+  box-shadow: 0 0 25px rgba(0, 229, 199, 0.4), 0 0 60px rgba(0, 229, 199, 0.12);
+}
+
+/* Texte avec légère lueur rose (utile sur les chiffres du countdown) */
+.text-glow-pink {
+  text-shadow: 0 0 20px rgba(255, 32, 121, 0.6), 0 0 50px rgba(255, 32, 121, 0.25);
+}
+
+/* Dégradé de fond façon "ciel coucher de soleil" pour le Hero */
+.hero-sky {
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 100%, rgba(255, 32, 121, 0.35), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 80% 15%, rgba(124, 58, 237, 0.35), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 15% 10%, rgba(0, 229, 199, 0.18), transparent 60%),
+    linear-gradient(180deg, #0a0a0f 0%, #1a0a1f 35%, #2a0e22 55%, #ff2079 85%, #ffb347 100%);
+}
+
+/* Grille néon façon horizon synthwave, utilisée en bas du Hero */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(0, 229, 199, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 199, 0.18) 1px, transparent 1px);
+  background-size: 48px 28px;
+  -webkit-mask-image: linear-gradient(to top, black, transparent 75%);
+  mask-image: linear-gradient(to top, black, transparent 75%);
+  transform: perspective(280px) rotateX(58deg);
+  transform-origin: bottom;
+}
+
+/* Carte qui "flotte" légèrement au survol (utilisée par NewsCard) */
+.hover-card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.3s ease;
+}
+.hover-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 32, 121, 0.5);
+  box-shadow: 0 20px 40px -15px rgba(255, 32, 121, 0.25);
+}
+
+/* Bouton principal avec dégradé néon */
+.btn-neon {
+  background: linear-gradient(90deg, #ff2079, #ff5fa3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+.btn-neon:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px -8px rgba(255, 32, 121, 0.55);
+  filter: brightness(1.08);
+}
+
+/* Scrollbar personnalisée (optionnel mais ça fait propre) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff2079, #00e5c7);
+  border-radius: 10px;
+}
+
+/* Respect des préférences d'accessibilité : moins d'animations si demandé */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

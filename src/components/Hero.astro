@@ -1,0 +1,142 @@
+---
+// src/components/Hero.astro
+//
+// La grande section d'accueil tout en haut de la page (le "Hero").
+// C'est la première chose que les visiteurs voient : un titre énorme,
+// une accroche, des boutons d'action, et notre compte à rebours.
+
+// On calcule la date cible UNE FOIS, ici. Le script JS plus bas
+// l'utilisera pour faire le calcul en direct dans le navigateur.
+const releaseDateISO = '2026-11-19T00:00:00';
+---
+
+<section class="relative overflow-hidden hero-sky">
+  <!-- Le soleil couchant : juste un cercle avec un dégradé et un halo -->
+  <div
+    class="absolute rounded-full left-1/2 -translate-x-1/2 top-[2%] sm:top-[-4%] w-[420px] h-[420px] sm:w-[600px] sm:h-[600px] opacity-90"
+    style="background: linear-gradient(180deg, #ffe97a 0%, #ffb347 35%, #ff5f6d 70%, #ff2079 100%); box-shadow: 0 0 120px rgba(255,140,90,.55), 0 0 250px rgba(255,32,121,.3);"
+  >
+  </div>
+
+  <!-- La grille néon façon horizon synthwave, collée en bas -->
+  <div class="hero-grid absolute bottom-0 left-0 right-0 h-[45%]"></div>
+
+  <!-- Contenu principal du Hero, au-dessus des décors (relative + z implicite) -->
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 pb-20 sm:pb-28">
+    <div class="text-center max-w-4xl mx-auto">
+
+      <!-- Petit badge "pilule" au-dessus du titre -->
+      <span
+        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-semibold uppercase tracking-widest mb-6 sm:mb-8"
+      >
+        <span class="w-2 h-2 rounded-full bg-neon-cyan animate-pulse"></span>
+        Sortie confirmée — 19 novembre 2026
+      </span>
+
+      <!-- Le titre principal, en grosse police "display" -->
+      <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl leading-[0.95] uppercase mb-6">
+        <span class="block text-white">Bienvenue à</span>
+        <span class="block text-neon-gradient">Vice City</span>
+      </h1>
+
+      <p class="text-base sm:text-xl text-white/85 max-w-2xl mx-auto leading-relaxed mb-10 font-medium">
+        Le fansite francophone dédié à <strong class="text-white">GTA VI</strong>.
+        Actualités, guides complets et médias autour du prochain hit de Rockstar Games.
+      </p>
+
+      <!-- Boutons d'action principaux -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+        <a
+          href="/precommander/"
+          class="w-full sm:w-auto btn-neon text-white font-bold uppercase tracking-wide px-8 py-4 rounded-full text-base shadow-xl"
+        >
+          🛒 Précommander maintenant
+        </a>
+        <a
+          href="/news/"
+          class="w-full sm:w-auto border-2 border-white/30 text-white font-bold uppercase tracking-wide px-8 py-4 rounded-full text-base backdrop-blur-sm hover:bg-white/10 hover:border-neon-cyan transition-colors"
+        >
+          📰 Voir les actualités
+        </a>
+      </div>
+    </div>
+
+    <!-- ============ COMPTE À REBOURS ============ -->
+    <div class="mt-4 max-w-3xl mx-auto">
+      <div
+        class="rounded-2xl px-5 sm:px-10 py-6 sm:py-8 glow-pink border border-white/10"
+        style="background: linear-gradient(180deg,#16161f,#0d0d13);"
+      >
+        <p class="text-center text-xs sm:text-sm uppercase tracking-[0.3em] text-neon-cyan font-bold mb-5">
+          Avant la sortie sur PS5 &amp; Xbox Series X/S
+        </p>
+
+        <!-- 4 blocs : Jours / Heures / Minutes / Secondes.
+             Chaque chiffre a un id unique, que le script JS va mettre à jour
+             chaque seconde. -->
+        <div class="grid grid-cols-4 gap-2 sm:gap-6 text-center">
+          <div>
+            <div class="font-display text-4xl sm:text-6xl text-white text-glow-pink" id="cd-days">000</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-white/50 mt-1 sm:mt-2 font-semibold">
+              Jours
+            </div>
+          </div>
+          <div>
+            <div class="font-display text-4xl sm:text-6xl text-white text-glow-pink" id="cd-hours">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-white/50 mt-1 sm:mt-2 font-semibold">
+              Heures
+            </div>
+          </div>
+          <div>
+            <div class="font-display text-4xl sm:text-6xl text-white text-glow-pink" id="cd-min">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-white/50 mt-1 sm:mt-2 font-semibold">
+              Min.
+            </div>
+          </div>
+          <div>
+            <div class="font-display text-4xl sm:text-6xl text-white text-glow-pink" id="cd-sec">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-white/50 mt-1 sm:mt-2 font-semibold">
+              Sec.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Petit dégradé en bas pour fondre en douceur vers le reste de la page -->
+  <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-abyss to-transparent"></div>
+</section>
+
+<script define:vars={{ releaseDateISO }}>
+  // 👉 "define:vars" est une astuce Astro : ça permet de passer une
+  // variable calculée côté serveur (releaseDateISO) dans un script
+  // qui s'exécute côté navigateur. Sans ça, le script ne pourrait pas
+  // connaître cette valeur.
+
+  const releaseDate = new Date(releaseDateISO);
+
+  function updateCountdown() {
+    const now = new Date();
+    let diff = releaseDate - now; // différence en millisecondes
+    if (diff < 0) diff = 0; // le jour J est passé : on bloque à zéro
+
+    // On convertit les millisecondes en jours / heures / minutes / secondes
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    // Petite fonction pour ajouter un "0" devant les nombres < 10
+    const pad = (n, len = 2) => String(n).padStart(len, '0');
+
+    // On met à jour le texte de chaque élément par son id
+    document.getElementById('cd-days').textContent = pad(days, 3);
+    document.getElementById('cd-hours').textContent = pad(hours);
+    document.getElementById('cd-min').textContent = pad(minutes);
+    document.getElementById('cd-sec').textContent = pad(seconds);
+  }
+
+  updateCountdown(); // on affiche tout de suite la bonne valeur au chargement
+  setInterval(updateCountdown, 1000); // puis on rafraîchit chaque seconde
+</script>

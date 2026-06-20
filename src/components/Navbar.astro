@@ -1,0 +1,147 @@
+---
+// src/components/Navbar.astro
+//
+// Barre de navigation fixée en haut de l'écran (elle reste visible
+// même quand on scrolle, grâce à la classe Tailwind "sticky top-0").
+//
+// Ce composant n'a pas besoin de "props" : il est toujours identique,
+// donc pas de variables à recevoir ici.
+
+// On définit nos liens de menu dans un tableau JavaScript.
+// Avantage : si on veut ajouter un lien plus tard, on modifie juste
+// cette liste au lieu de dupliquer du HTML.
+const navLinks = [
+  { href: '/news/', label: 'Actualités' },
+  { href: '/jeu/', label: 'Le Jeu' },
+  { href: '/guide/', label: 'Guides' },
+  { href: '/medias/', label: 'Médias' },
+  { href: '/communaute/', label: 'Communauté' },
+];
+---
+
+<header
+  id="navbar"
+  class="sticky top-0 z-50 bg-abyss/85 backdrop-blur-xl border-b border-white/10 transition-all"
+>
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 lg:h-20">
+
+      <!-- Logo : badge "G6" + texte "GTA6Crew" -->
+      <a href="/" class="flex items-center gap-2.5 group shrink-0">
+        <span
+          class="flex items-center justify-center w-10 h-10 rounded-lg bg-gradient-to-br from-neon-pink to-purple-600 glow-pink"
+        >
+          <span class="font-display text-base text-white">G6</span>
+        </span>
+        <span class="font-display text-lg lg:text-2xl tracking-wide whitespace-nowrap">
+          GTA6<span class="text-neon-gradient">Crew</span>
+        </span>
+      </a>
+
+      <!-- Menu desktop : caché sur mobile (hidden), visible à partir de "lg" -->
+      <ul class="hidden lg:flex items-center gap-9 font-semibold text-sm uppercase tracking-wide text-bone/85">
+        {/* On boucle sur notre tableau navLinks avec .map(), comme en React */}
+        {navLinks.map((link) => (
+          <li>
+            <a href={link.href} class="hover:text-neon-pink-soft transition-colors">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <!-- Bouton CTA (Call To Action) + bouton burger (mobile) -->
+      <div class="flex items-center gap-3">
+        <a
+          href="/precommander/"
+          class="hidden sm:inline-flex items-center gap-2 btn-neon text-white font-bold text-sm uppercase tracking-wide px-5 py-2.5 rounded-full"
+        >
+          🛒 Précommander
+        </a>
+
+        <!-- Bouton burger : visible seulement sur mobile (lg:hidden) -->
+        <button
+          id="burger"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          class="lg:hidden flex flex-col gap-1.5 p-2"
+        >
+          <span class="w-6 h-0.5 bg-bone block transition-all" id="bar1"></span>
+          <span class="w-6 h-0.5 bg-bone block transition-all" id="bar2"></span>
+          <span class="w-6 h-0.5 bg-bone block transition-all" id="bar3"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu mobile : fermé par défaut (max-h-0), un script JS l'ouvre -->
+    <div id="mobile-menu" class="lg:hidden max-h-0 opacity-0 overflow-hidden transition-all duration-300">
+      <ul class="flex flex-col gap-1 pb-6 pt-2 font-semibold uppercase text-sm tracking-wide border-t border-white/10">
+        {navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="block py-3 px-2 rounded-lg hover:bg-white/5 hover:text-neon-pink-soft transition-colors"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+        <li class="pt-3">
+          <a
+            href="/precommander/"
+            class="flex items-center justify-center gap-2 btn-neon text-white font-bold px-5 py-3 rounded-full"
+          >
+            🛒 Précommander
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<script>
+  // 👉 Ce bloc <script> est exécuté côté NAVIGATEUR (contrairement au
+  // frontmatter qui lui tourne côté serveur). C'est ici qu'on met
+  // l'interactivité : ouvrir/fermer le menu mobile au clic.
+
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const bar1 = document.getElementById('bar1');
+  const bar2 = document.getElementById('bar2');
+  const bar3 = document.getElementById('bar3');
+
+  let menuOpen = false;
+
+  burger?.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    burger.setAttribute('aria-expanded', String(menuOpen));
+
+    if (menuOpen) {
+      // On ouvre : on donne une hauteur max suffisante + on affiche
+      mobileMenu!.style.maxHeight = mobileMenu!.scrollHeight + 'px';
+      mobileMenu!.style.opacity = '1';
+      // Animation du burger en croix (X)
+      bar1!.style.transform = 'translateY(8px) rotate(45deg)';
+      bar2!.style.opacity = '0';
+      bar3!.style.transform = 'translateY(-8px) rotate(-45deg)';
+    } else {
+      // On ferme : on remet tout à zéro
+      mobileMenu!.style.maxHeight = '0px';
+      mobileMenu!.style.opacity = '0';
+      bar1!.style.transform = 'none';
+      bar2!.style.opacity = '1';
+      bar3!.style.transform = 'none';
+    }
+  });
+
+  // Petit bonus : on ajoute une ombre à la navbar dès qu'on scrolle un peu,
+  // pour bien la détacher visuellement du contenu en dessous.
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 30) {
+      navbar?.classList.add('shadow-xl', 'shadow-black/40');
+    } else {
+      navbar?.classList.remove('shadow-xl', 'shadow-black/40');
+    }
+  });
+</script>

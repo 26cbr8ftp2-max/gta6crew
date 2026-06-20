@@ -1,0 +1,66 @@
+---
+// src/layouts/Layout.astro
+//
+// 👉 C'est quoi un "layout" ?
+// C'est un gabarit commun que toutes les pages du site partagent :
+// la balise <html>, le <head> (titre, meta, favicon...), et l'endroit
+// où s'affiche le contenu de chaque page (la fameuse <slot />).
+//
+// Le bloc entre "---" en haut est le "frontmatter" : c'est du code
+// JavaScript/TypeScript qui s'exécute UNIQUEMENT côté serveur, au moment
+// de la construction du site. Il ne part jamais dans le navigateur.
+
+// On importe notre CSS global (Tailwind + nos styles néon custom).
+import '../styles/global.css';
+
+// On définit les "props" (propriétés) que ce layout peut recevoir.
+// Ça permet à chaque page de personnaliser son titre et sa description,
+// ce qui est très important pour le SEO (référencement Google).
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+// On récupère les props envoyées par la page, avec des valeurs par défaut
+// au cas où une page ne les précise pas.
+const {
+  title = 'GTA6Crew — Le fansite francophone de GTA VI',
+  description = "Toute l'actualité, les guides et la communauté GTA VI : news, leaks, médias et précommande. Sortie le 19 novembre 2026.",
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Titre et description : ils changent selon la page grâce aux props -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Favicon simple en emoji (pas besoin de fichier image) -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌴</text></svg>"
+    />
+
+    <!-- Open Graph : c'est ce qui s'affiche quand on partage le lien sur
+         Discord, Twitter/X, Facebook... -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="GTA6Crew" />
+  </head>
+
+  <body class="bg-abyss text-bone font-body antialiased selection:bg-neon-pink selection:text-white">
+    <!--
+      <slot /> est l'endroit magique où Astro va injecter le contenu
+      de la page qui utilise ce layout (par exemple index.astro).
+      C'est exactement le même principe que les "children" en React.
+    -->
+    <slot />
+  </body>
+</html>

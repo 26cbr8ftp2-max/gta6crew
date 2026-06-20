@@ -1,0 +1,24 @@
+---
+// src/components/GuideCard.astro
+//
+// Petite carte cliquable pour la section "Guides populaires".
+// Plus simple que NewsCard : juste un emoji, un titre, et un lien.
+
+interface Props {
+  title: string;
+  emoji: string;
+  href: string;
+}
+
+const { title, emoji, href } = Astro.props;
+---
+
+<a
+  href={href}
+  class="hover-card group rounded-2xl bg-surface border border-white/10 p-6 sm:p-8 flex flex-col justify-between min-h-[160px] sm:min-h-[180px]"
+>
+  <span class="text-3xl sm:text-4xl mb-4">{emoji}</span>
+  <h3 class="font-display text-lg sm:text-xl uppercase group-hover:text-neon-cyan transition-colors">
+    {title}
+  </h3>
+</a>

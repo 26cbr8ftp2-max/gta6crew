@@ -1,0 +1,76 @@
+---
+// src/components/NewsCard.astro
+//
+// 👉 Voici un exemple parfait de "composant réutilisable avec props".
+// Au lieu de copier-coller le HTML d'une carte d'actualité 6 fois dans
+// index.astro, on écrit le code UNE FOIS ici, et on lui donne des
+// informations différentes (props) à chaque utilisation.
+//
+// Exemple d'utilisation dans une autre page :
+// <NewsCard
+//   title="Trailer 2 dévoilé"
+//   date="6 mai 2025"
+//   category="Médias"
+//   emoji="🎬"
+//   href="/news/trailer-2/"
+// />
+
+// 1) On définit le "contrat" : quelles props ce composant accepte,
+//    et de quel type elles doivent être (string, etc.)
+interface Props {
+  title: string;
+  excerpt: string;
+  date: string;
+  category: 'News' | 'Leaks' | 'Médias';
+  emoji: string;
+  href: string;
+}
+
+// 2) On récupère les valeurs envoyées par le parent
+const { title, excerpt, date, category, emoji, href } = Astro.props;
+
+// 3) Petite logique : on choisit une couleur de badge différente
+//    selon la catégorie. C'est juste du JavaScript classique.
+const badgeStyles: Record<string, string> = {
+  News: 'bg-neon-cyan/12 text-neon-cyan border-neon-cyan/30',
+  Leaks: 'bg-neon-pink/12 text-neon-pink-soft border-neon-pink/30',
+  Médias: 'bg-neon-orange/12 text-neon-orange border-neon-orange/30',
+};
+---
+
+<a
+  href={href}
+  class="hover-card group block rounded-2xl overflow-hidden bg-surface border border-white/10"
+>
+  <!-- Zone "image" : ici on utilise un emoji sur fond dégradé plutôt
+       qu'une vraie image, pour que le composant marche sans avoir
+       besoin de fichiers image. Tu pourras remplacer par <img> plus tard. -->
+  <div
+    class="relative h-48 flex items-center justify-center overflow-hidden"
+    style="background: linear-gradient(135deg, rgba(255,32,121,0.25), rgba(10,10,15,1), rgba(0,229,199,0.18));"
+  >
+    <span class="text-6xl opacity-70 group-hover:scale-110 transition-transform duration-500">
+      {emoji}
+    </span>
+
+    <!-- Badge de catégorie, positionné en haut à gauche de l'image -->
+    <span
+      class={`absolute top-3 left-3 text-[11px] font-bold uppercase tracking-wide px-3 py-1 rounded-full border backdrop-blur-sm ${badgeStyles[category]}`}
+    >
+      {category}
+    </span>
+  </div>
+
+  <!-- Contenu texte de la carte -->
+  <div class="p-5 sm:p-6">
+    <p class="text-xs text-white/40 font-semibold uppercase tracking-wide mb-2">
+      {date}
+    </p>
+    <h3 class="font-display text-lg sm:text-xl uppercase leading-snug group-hover:text-neon-pink-soft transition-colors">
+      {title}
+    </h3>
+    <p class="text-white/55 text-sm mt-3 leading-relaxed">
+      {excerpt}
+    </p>
+  </div>
+</a>
